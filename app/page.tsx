@@ -1,0 +1,8 @@
+'use client';
+import {useAuth} from '../lib/auth-context';import Shell from '../components/Shell';import {Role} from '../lib/types';import {ArrowRight,LockKeyhole} from 'lucide-react';
+export default function Home(){const {user,login}=useAuth();if(user)return <Shell><Dashboard role={user.role}/></Shell>;return <div className="min-h-screen grid place-items-center p-6"><div className="w-full max-w-5xl"><div className="text-center mb-10"><div className="mx-auto w-14 h-14 rounded-2xl bg-blue-600 text-white grid place-items-center mb-4"><LockKeyhole/></div><h1 className="text-4xl font-black">CampusVoice</h1><p className="text-slate-500 mt-2">A usability-focused student feedback prototype</p></div><div className="grid md:grid-cols-3 gap-5">{(['student','teacher','admin'] as Role[]).map(r=><button key={r} onClick={()=>login(r)} className="card text-left p-7 hover:-translate-y-1 transition group"><div className="text-sm uppercase tracking-wider text-blue-600 font-bold">Demo login</div><h2 className="text-2xl font-bold capitalize mt-2">{r}</h2><p className="text-slate-500 mt-2">Explore the {r} experience and validation checkpoint.</p><div className="mt-7 flex items-center gap-2 font-semibold">Continue <ArrowRight size={17} className="group-hover:translate-x-1 transition"/></div></button>)}</div></div></div>}
+function Dashboard({role}:{role:Role}){if(role==='student')return <Student/>;if(role==='teacher')return <Teacher/>;return <Admin/>}
+function Student(){return <StudentPanel/>}
+function Teacher(){return <TeacherPanel/>}
+function Admin(){return <AdminPanel/>}
+import StudentPanel from '../components/StudentPanel';import TeacherPanel from '../components/TeacherPanel';import AdminPanel from '../components/AdminPanel';
