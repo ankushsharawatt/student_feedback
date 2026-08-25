@@ -44,20 +44,6 @@ CampusVoice helps a university manage feedback in a simple but realistic flow:
 - Local demo data store in `lib/store.ts`
 - No external backend required
 
-## Screenshots
-
-### Student experience
-
-![Student dashboard](https://placehold.co/1280x720/0F172A/FFFFFF?text=CampusVoice+-+Student+Dashboard)
-
-### Teacher insights
-
-![Teacher dashboard](https://placehold.co/1280x720/1D4ED8/FFFFFF?text=Teacher+Analytics)
-
-### Admin console
-
-![Admin console](https://placehold.co/1280x720/0F766E/FFFFFF?text=Admin+Console)
-
 ## Getting started
 
 Clone the repository and install dependencies:
